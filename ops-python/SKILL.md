@@ -33,11 +33,11 @@ Select the correct existing Python execution plane and enforce fail-closed envir
     - Never create unmanaged `.venv` directories (including global `$HOME/.venv` or `$HOME/.venvs`, ad-hoc temporary virtual environments, or embedded `.venv` trees inside read-only skill packages).
     - Never run ad-hoc `pip install`, `uv pip install`, `uv run` auto-installs, or unpinned downloads to satisfy a missing dependency.
     - Invoke prepared interpreters directly by explicit path with safe isolation flags (`-I -B` for single-file scripts without sibling imports and `-m` module invocations; `-E -s -B` when sibling imports from the script directory are required) without running `source bin/activate` or mutating global `PATH` or shell startup files.
-1. Evaluate existing Python execution planes in order without installing packages:
-    - System OS Python (`/usr/bin/python3`) using standard library and already-installed OS packages.
-    - Existing isolated CLI launchers (such as `pipx`-managed commands) for standalone terminal utilities.
-    - Existing authorized project virtual environment (`<project>/.venv` or role-scoped `<project>/.venv-<role>`) for version-controlled repositories.
-    - Existing provisioned shared operational domain environments when applicable to standalone operational scripts or skill helpers.
+1. Bind the workload owner and lockfile first, then evaluate existing Python execution planes in strict order without installing packages:
+    - Existing authorized project virtual environment (`<project>/.venv` or role-scoped `<project>/.venv-<role>`) for version-controlled repositories or projects with their own manifests or lockfiles (fail closed if absent; never fall back to OS Python).
+    - Existing isolated CLI launchers (`pipx`-managed commands or locked CLI bundles) for standalone terminal utilities.
+    - System OS Python (`/usr/bin/python3`) using standard library and already-installed Debian `python3-*` packages for non-project, non-CLI scripts.
+    - Existing provisioned shared operational domain environments (`ops-validation`, `ai-data`, `media-web`, `doc-processing`, `sec-audit`) for non-project standalone operational scripts or read-only skill helpers.
 1. When detailed host execution-plane rules, shared-domain catalogs, XDG ownership checks, offline hash-locked wheelhouse provisioning, or recovery workflows are needed, delegate by topic to `doc-get` (querying operational documentation for the host Python operations guide or Python source standards) without hardcoding internal documentation paths or filenames.
 1. Fail closed whenever a required interpreter, dependency, or execution plane is absent or outside active workspace, network, or installation authorization: stop dependent execution immediately, report the exact missing dependency and target plane, and request explicit scoped authorization.
 
