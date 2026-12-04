@@ -10,14 +10,22 @@ Avoid big-bang cutovers on live systems. Combine incremental replacement pattern
 | --- | --- | --- |
 | Strangler Fig facade or router | Replacing endpoints, CLI subcommands, or service slices while the original stays live | Route specific slices through an explicit facade; keep legacy routes intact until target stability is proven. |
 | Anti-Corruption Layer (ACL) | Target code must coexist with legacy data models, wire formats, or C/FFI boundaries | Isolate translation between old and new domain types behind strict typed wrappers so legacy anti-patterns do not leak into target internals. |
-| Shadow traffic (parallel execution) | Validating real-world request parity before switching primary traffic | Obtain explicit authorization; sanitize sensitive payloads; strictly isolate or disable external writes and side effects in the shadow target; diff responses and latencies mechanically. |
+| Shadow traffic (parallel execution) | Validating real-world request parity before switching primary traffic | Obtain explicit authorization; strictly isolate or disable external writes and side effects in the shadow target; use single-execution downstream replay for non-deterministic or metered calls; sanitize payloads or emit content-free structural diff fingerprints under strict privacy rules; diff checkpoints, responses, and latencies mechanically. |
 | Feature flags and canary rollout | Shifting live traffic progressively from original to target | Roll out in small percentages with automated metric thresholds (error rate, latency, memory, parity alerts) and an immediate one-step switchback path. |
+
+### Shadow-traffic and moving-target drift controls
+
+When validating live systems without pausing ongoing legacy feature delivery:
+
+- **Single-execution downstream replay and intermediate checkpoints**: Execute non-deterministic, stateful, rate-limited, or billed downstream calls once on the primary path and replay the exact response or stream into the shadow target. Compare pre-call request construction and post-call response parsing at explicit checkpoints so code defects are separated from upstream variance and duplicate charges or mutations are prevented.
+- **Content-free structural diff fingerprinting**: Where privacy or compliance forbids logging or inspecting raw user payloads, record only structural diff fingerprints (checkpoint identifier, index or path of the first differing byte/field, payload lengths, and structural shape metadata). Cluster mismatches by fingerprint so implementers can build synthetic local reproducers without accessing sensitive customer data.
+- **Dual-change drift gates**: While legacy code stays live and evolving, enforce a CI merge check requiring edits to legacy paths in scope to include matching target changes or a tracked, owner-approved exemption, backed by automated drift-detection regression tests.
 
 ## Final parity, security, and performance verification
 
 Clean compilation and green unit tests do not establish production readiness. Before approving cutover, verify every applicable gate against the final candidate revision:
 
-1. **Full behavioral parity**: Run the complete portable test suite, characterization and golden-file checks, differential real-world scenarios, and boundary tests (numeric overflow, floating-point tolerances, null/error handling, encoding, concurrency, and side-effect ordering). Require zero unexplained differences and zero unresolved `TODO(port)` or `UNKNOWN` markers.
+1. **Full behavioral parity**: Run the complete portable test suite, characterization and golden-file checks, differential real-world scenarios, and boundary tests (numeric overflow, floating-point tolerances, null/error handling, encoding, concurrency, and side-effect ordering). Do not treat high pass rates on inherited suites with in-process mocks as sufficient evidence for live cutover. Require zero unexplained differences and zero unresolved `TODO(port)`, `UNKNOWN`, or expired drift-exemption items; where live non-determinism or timing races leave a bounded residual tail, meet an agreed parity SLO with every residual variance class explicitly categorized, explained, and approved before cutover.
 1. **Target-language security and safety audit**:
     - Audit FFI seams, memory-safety escape hatches (for example, `unsafe` blocks), pointer lifetimes, and deserialization boundaries.
     - Verify secure defaults (explicit input validation, bounded reads/allocations, strict TLS verification, least privilege, no hardcoded secrets, safe bind addresses).
