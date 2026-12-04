@@ -1,6 +1,6 @@
 ---
 name: ops-python
-description: Enforce host Python execution-plane selection, interpreter isolation, and fail-closed dependency guardrails before running Python scripts, modifying Python environments, or resolving missing packages. Use whenever selecting a Python interpreter, executing Python code, handling missing imports, or managing virtual environments and pipx CLIs. Never create unmanaged .venv directories or run ad-hoc pip or uv installs; delegate detailed provisioning and lockfile procedures by topic to doc-get.
+description: Enforce host Python execution-plane selection, interpreter isolation, and fail-closed dependency guardrails before running Python scripts, modifying Python environments, or resolving missing packages. Use whenever selecting a Python interpreter, executing Python code, handling missing imports, or managing virtual environments and pipx CLIs. Never create unmanaged .venv directories or run ad-hoc pip or uv installs; consult the host operational dataset for detailed provisioning and lockfile procedures by topic.
 license: MIT
 metadata:
   version: "1.0"
@@ -16,12 +16,12 @@ Select the correct existing Python execution plane and enforce fail-closed envir
 ## Trigger and Scope Boundaries
 
 - **Activate when**: Choosing a Python interpreter, running Python scripts or modules, diagnosing missing Python imports, or planning, provisioning, updating, or recovering Python virtual environments or isolated CLI tools.
-- **Do not activate when**: Editing Python source syntax, style, or module architecture without interpreter selection, environment changes, or missing dependencies (retrieve Python source and development conventions by topic through `doc-get` instead).
+- **Do not activate when**: Editing Python source syntax, style, or module architecture without interpreter selection, environment changes, or missing dependencies (consult the host operational dataset for Python source and development conventions instead).
 - **Activation mode**: Invoke automatically whenever a task selects a Python runtime, encounters missing imports, or touches Python environment state.
 
 ## Permissions and Authority Boundaries
 
-- **Permitted reads**: Live interpreter version checks (`--version`), installed package metadata, project manifests and lockfiles inside the authorized workspace, and operational guidance retrieved by topic through `doc-get`.
+- **Permitted reads**: Live interpreter version checks (`--version`), installed package metadata, project manifests and lockfiles inside the authorized workspace, and operational guidance retrieved from the host operational dataset (`doc-operations/`).
 - **Permitted writes**: Read-only by default; creating or modifying virtual environments, lockfiles, or offline wheelhouses requires explicit user authorization for the target plane and destination.
 - **Permitted tools and external effects**: Delegate every `root` or `sudo` OS package operation (`apt-get`) to the user; never download packages or run `pip`, `pipx`, or `uv` installs without explicit installation and network authorization.
 
@@ -38,7 +38,7 @@ Select the correct existing Python execution plane and enforce fail-closed envir
     - Existing isolated CLI launchers (`pipx`-managed commands or locked CLI bundles) for standalone terminal utilities.
     - System OS Python (`/usr/bin/python3`) using standard library and already-installed Debian `python3-*` packages for non-project, non-CLI scripts.
     - Existing provisioned shared operational domain environments (`ops-validation`, `ai-data`, `media-web`, `doc-processing`, `sec-audit`) for non-project standalone operational scripts or read-only skill helpers.
-1. When detailed host execution-plane rules, shared-domain catalogs, XDG ownership checks, offline hash-locked wheelhouse provisioning, or recovery workflows are needed, delegate by topic to `doc-get` (querying operational documentation for the host Python operations guide or Python source standards) without hardcoding internal documentation paths or filenames.
+1. When detailed host execution-plane rules, shared-domain catalogs, XDG ownership checks, offline hash-locked wheelhouse provisioning, or recovery workflows are needed, consult the host operational dataset via the passive dataset map or `doc-operations/INDEX.csv` (matching the host Python operations guide, environment setup procedure, or Python source standards by topic) without hardcoding internal documentation filenames.
 1. Fail closed whenever a required interpreter, dependency, or execution plane is absent or outside active workspace, network, or installation authorization: stop dependent execution immediately, report the exact missing dependency and target plane, and request explicit scoped authorization.
 
 ## Output Contract
@@ -54,5 +54,5 @@ Return either the verified existing interpreter invocation (stating the selected
 ## Completion Verification
 
 - [ ] Existing Python execution planes and live interpreter versions were checked before execution without creating unmanaged virtual environments or running ad-hoc installs.
-- [ ] Topic-based lookup through `doc-get` was used whenever detailed provisioning, domain-catalog, or recovery procedures were needed.
+- [ ] Topic-based consultation of the host operational dataset (`doc-operations/INDEX.csv` or passive dataset map) was used whenever detailed provisioning, domain-catalog, or recovery procedures were needed.
 - [ ] Missing dependencies, privilege delegations, and untested checks remain explicit.
