@@ -1,4 +1,4 @@
-# SYSETUP skills
+# SYSETUP Skills
 
 ```console
    ____             __
@@ -9,21 +9,157 @@
 > Systems development company.
 ```
 
-[sysetup.com](https://sysetup.com/)
+[SYSETUP.COM](https://sysetup.com/) · [Quickstart](#quickstart) · [Skill catalog](#skill-catalog) · [Repository layout](#repository-layout) · [Runtime requirements](#runtime-requirements) · [License](LICENSE)
 
-A collection of agent skills.
+A first-party collection of `40` modular Agent Skill packages maintained by `SYSETUP.COM` (`Carlos HRG`) following the [Agent Skills specification](https://agentskills.io/specification). Each top-level directory is a self-contained skill centered on `SKILL.md` for software engineering, systems engineering, DevOps operations, technical writing, research, translation, and prompt workflows.
 
-## Start here
+- **Lifecycle status:** `active` (maintained on the `main` branch; no formal release tags are currently published).
+- **Intended audiences:** Software engineers, systems engineers, DevOps operators, technical writers, researchers, and AI agent platforms adopting reusable skill packages.
+- **Scope boundaries:** This repository distributes standalone skill directories and optional bundled helper utilities. It does not provide an automated installer, an agent runtime, repository-wide CI workflows, or a universal cross-agent compatibility claim.
 
-Read the selected skill's `SKILL.md` before use. Keep its entire directory together, including `references/`, `scripts/`, `assets/`, and `agents/` when present. Installation locations and activation depend on the receiving agent; this repository does not provide an installer or a universal compatibility claim. See the [Agent Skills specification](https://agentskills.io/specification) for the package format.
+## Contents
+
+- [Key highlights](#key-highlights)
+- [Repository layout](#repository-layout)
+- [Skill catalog](#skill-catalog)
+- [Quickstart](#quickstart)
+- [Runtime requirements](#runtime-requirements)
+- [Documentation, support, and legal](#documentation-support-and-legal)
+
+## Key highlights
+
+- **Self-contained Agent Skill packages:** Every skill directory ships a `SKILL.md` entrypoint declaring its `name`, `description`, activation boundaries, exclusions, `license`, and `metadata` alongside optional supporting directories.
+- **Progressive disclosure by design:** Domain-heavy skills separate compact trigger and workflow contracts in `SKILL.md` from deeper reference material under `references/` so receiving agents load context selectively.
+- **Minimal runtime footprint with explicit boundaries:** `31` of `40` skills have no bundled scripts or declared host tool prerequisites; the `7` script-backed skills and `2` tool-dependent prompt skills state their requirements explicitly.
+- **Consistent MIT licensing:** The repository root [LICENSE](LICENSE) grants MIT terms across the collection, and every `SKILL.md` declares `license: MIT`.
+
+## Repository layout
+
+Root files govern repository-wide presentation, line endings, ignore patterns, and licensing, while each `<skill-name>/` directory is an independent package following the naming prefixes `dev-`, `doc-`, `ops-`, `prompt-`, `vcs-`, `vm-`, and `workflow-` (plus top-level domain packages `networking/` and `systems-engineering/`).
+
+| Path | Role | Notes |
+| --- | --- | --- |
+| [README.md](README.md) | Repository presentation | Top-level overview, catalog, adoption guide, and navigation. |
+| [LICENSE](LICENSE) | Controlling license | MIT License (`Copyright (c) 2026 SYSETUP.COM CarlosHRG`). |
+| [.gitattributes](.gitattributes) | Line-ending policy | Enforces LF line endings for Markdown, shell, Python, JSON, YAML, and text files. |
+| [.gitignore](.gitignore) | Repository hygiene | Ignores local agent state, secrets, build caches, reports, and packaged archives. |
+| `<skill-name>/SKILL.md` | Package entrypoint | Authoritative activation contract, workflow, compatibility, and package version. |
+| `<skill-name>/references/` | Supplemental docs | Optional progressive-disclosure reference guides and decision tables. |
+| `<skill-name>/scripts/` | Local helper scripts | Optional local verification, lookup, or solver utilities bundled with `7` skills. |
+| `<skill-name>/assets/` | Templates and fixtures | Optional structured examples, checklists, and reusable templates. |
+| `<skill-name>/agents/` | Agent metadata | Optional client-facing agent metadata and invocation descriptors. |
+| `<skill-name>/schemas/` | Data schemas | Optional machine-readable validation schemas (present in `workflow-ask/`). |
+| `<skill-name>/LICENSE` | Package license copy | Present in `37` of `40` packages; the remaining `3` inherit the root [LICENSE](LICENSE). |
 
 ## Skill catalog
 
-| Area |
-| --- |
-| Documentation | 
-| Engineering and operations |
-| Prompt surfaces | 
-| Prompt workflows | 
-| Coding standards | 
-| Validation and research | 
+Every skill link below resolves directly to its controlling `SKILL.md`. Keep a selected skill's full directory intact when copying or loading it.
+
+### Software engineering, operations, and documentation (15)
+
+| Skill | Purpose | Bundled resources |
+| --- | --- | --- |
+| [dev-migration](dev-migration/SKILL.md) | Assess, plan, or execute incremental ports of working software across programming languages while preserving observable behavior. | `references/` |
+| [doc-context7](doc-context7/SKILL.md) | Retrieve version-matched external library, framework, and SDK documentation via Context7 when authorized local sources are insufficient. | `SKILL.md` only |
+| [ops-algorithmic](ops-algorithmic/SKILL.md) | Design, review, debug, and optimize algorithms and data structures against correctness, invariant, and complexity contracts. | `agents/`, `references/` |
+| [ops-audit](ops-audit/SKILL.md) | Audit system configurations, application scripts, and projects for correctness, security posture, and operational readiness. | `SKILL.md` only |
+| [ops-man](ops-man/SKILL.md) | Retrieve authoritative host-local Debian and POSIX man page text for installed commands, system calls, and library functions. | `references/`, `scripts/` |
+| [ops-markdown](ops-markdown/SKILL.md) | Create, edit, normalize, and review Markdown formatting across README files, technical guides, and Markdown agent instructions. | `SKILL.md` only |
+| [ops-markdown-test](ops-markdown-test/SKILL.md) | Check existing Markdown, audit formatting compliance, and verify proposed formatting changes without rewriting assessed files. | `scripts/` |
+| [ops-oop](ops-oop/SKILL.md) | Design, implement, review, and refactor object-oriented software using SOLID/GRASP contracts, patterns, architecture, and legacy seams. | `agents/`, `references/`, [ops-oop/README.md](ops-oop/README.md) |
+| [ops-patch](ops-patch/SKILL.md) | Generate, validate, or apply minimal Git-compatible unified diffs (`.patch`) with strict whitespace checks. | `SKILL.md` only |
+| [ops-performer](ops-performer/SKILL.md) | Review an entire project systematically and remediate confirmed defects within verified scope. | `SKILL.md` only |
+| [ops-python](ops-python/SKILL.md) | Enforce host Python execution-plane selection, interpreter isolation, and fail-closed dependency guardrails. | `SKILL.md` only |
+| [ops-refactor](ops-refactor/SKILL.md) | Implement requested code and instruction changes with minimal viable code, simplicity, secure defaults, and reviewable diffs. | `SKILL.md` only |
+| [ops-rules-checker](ops-rules-checker/SKILL.md) | Audit directories of agent-facing operational and instructional documents for ambiguity, conflicts, and missing workflow branches. | `SKILL.md` only |
+| [ops-shaguard](ops-shaguard/SKILL.md) | Generate and verify local SHA-256 checksums and recursive integrity manifests with the bundled `shaguard` Bash script. | `agents/`, `references/`, `scripts/` |
+| [ops-shortest-path](ops-shortest-path/SKILL.md) | Model and solve non-negative shortest-path problems with Dijkstra and Yen's algorithms using the bundled Node.js solver. | `agents/`, `references/`, `scripts/` |
+
+### Systems, infrastructure, and version control (5)
+
+| Skill | Purpose | Bundled resources |
+| --- | --- | --- |
+| [networking](networking/SKILL.md) | Perform network engineering analysis covering CIDR/VLSM addressing, topology, routing, switching, protocols, security, and testing. | `agents/`, `assets/`, `references/`, `scripts/` |
+| [systems-engineering](systems-engineering/SKILL.md) | Conduct top-down systems engineering across needs, requirements, architecture, trade studies, SysML, V&V, FMEA, ICDs, and lifecycle control. | `agents/`, `assets/`, `references/`, `scripts/` |
+| [vcs-squash](vcs-squash/SKILL.md) | Keep intermediate Git commits local on a dedicated work branch and publish one clean squash commit per delivery. | `SKILL.md` only |
+| [vcs-squash-worktree](vcs-squash-worktree/SKILL.md) | Develop inside requested isolated Git worktrees and integrate completed changes via a single squash commit. | `SKILL.md` only |
+| [vm-qemu](vm-qemu/SKILL.md) | Explain, configure, and troubleshoot QEMU virtual machines, disk images, storage services, devices, networking, displays, QMP, and guest agents. | `references/` |
+
+### Prompt authoring and session workflows (10)
+
+| Skill | Purpose | Bundled resources |
+| --- | --- | --- |
+| [prompt-author](prompt-author/SKILL.md) | Create, adapt, convert, migrate, or consolidate task prompts, reusable actions, agent definitions, and persistent repository rules. | `agents/`, `references/` |
+| [prompt-export](prompt-export/SKILL.md) | Export the current conversation to Markdown as User/Agent dialogue, including questionnaire Q&A, without reasoning or tool traces. | `SKILL.md` only |
+| [prompt-handoff](prompt-handoff/SKILL.md) | Compact an active conversation into a secret-redacted continuation handoff preserving decisions, progress, references, and next actions. | `agents/` |
+| [prompt-review](prompt-review/SKILL.md) | Assess, lint, check contradictions in, or improve existing prompts and instruction files while preserving authority and contracts. | `agents/`, `references/` |
+| [prompt-splitter](prompt-splitter/SKILL.md) | Split a supplied prompt or message into concise, self-contained, text-illustrated didactic micro-parts. | `SKILL.md` only |
+| [prompt-stages](prompt-stages/SKILL.md) | Produce bounded worker assignments or phased multi-session execution packs with dependencies, checkpoints, and return evidence. | `agents/`, `assets/`, `references/` |
+| [prompt-style](prompt-style/SKILL.md) | Apply one of seven defined communication styles to a supplied prompt or assistant responses in the current conversation. | `agents/` |
+| [prompt-succinct](prompt-succinct/SKILL.md) | Rewrite a prompt or message for maximum concision, clarity, and readability while preserving its original meaning. | `SKILL.md` only |
+| [prompt-verdict](prompt-verdict/SKILL.md) | Compile the latest settled technical decision in a conversation into an execution prompt for a fresh implementation session. | `agents/` |
+| [prompt-zip](prompt-zip/SKILL.md) | Package authorized task deliverables into a verified ZIP archive and provide its actual delivery link. | `agents/`, `assets/` |
+
+### Reasoning, discovery, and research workflows (4)
+
+| Skill | Purpose | Bundled resources |
+| --- | --- | --- |
+| [workflow-analogy](workflow-analogy/SKILL.md) | Explain topics, problems, proposals, and decisions through accurate analogies, metaphors, and concrete examples across five age modes. | `agents/`, `references/` |
+| [workflow-ask](workflow-ask/SKILL.md) | Gather remaining material requirements upfront through available native user-input tools before answer-dependent work. | `assets/`, `references/`, `schemas/`, `scripts/` |
+| [workflow-cognitive](workflow-cognitive/SKILL.md) | Structure reasoning, decomposition, alternatives, and prioritization for complex decisions, plans, synthesis, and creative work. | `SKILL.md` only |
+| [workflow-research](workflow-research/SKILL.md) | Design and execute formal research studies, literature reviews, thesis chapters, protocols, and methodological analyses. | `assets/`, `references/` |
+
+### Translation and language workflows (6)
+
+| Skill | Purpose | Bundled resources |
+| --- | --- | --- |
+| [workflow-translator](workflow-translator/SKILL.md) | Translate or back-translate supplied written text faithfully while preserving meaning, register, terminology, structure, and protected tokens. | `SKILL.md` only |
+| [workflow-translator-checker](workflow-translator-checker/SKILL.md) | Proofread, copyedit, or audit existing text in its current language while preserving meaning, voice, variety, and protected tokens. | `SKILL.md` only |
+| [workflow-translator-glossary](workflow-translator-glossary/SKILL.md) | Extract, build, reconcile, or update concept-based monolingual, bilingual, or multilingual glossaries and termbases. | `SKILL.md` only |
+| [workflow-translator-localize](workflow-translator-localize/SKILL.md) | Adapt existing target-language prose or UI strings to a regional variety, audience, or channel while preserving facts and syntax. | `SKILL.md` only |
+| [workflow-translator-recreate](workflow-translator-recreate/SKILL.md) | Recreate or transcreate messages, slogans, and wordplay for a target audience and communicative effect while preserving substantive claims. | `SKILL.md` only |
+| [workflow-translator-review](workflow-translator-review/SKILL.md) | Assess an existing translation against its source and brief, reporting evidenced errors, terminology drift, and proposed corrections. | `SKILL.md` only |
+
+## Quickstart
+
+Clone the repository to a local working directory (expected outcome: creates a local `./skills` checkout without modifying any agent installation path; cloning requires no elevated privileges):
+
+```bash
+git clone https://github.com/sysetup/skills.git
+cd skills
+```
+
+Then adopt the selected packages:
+
+1. Choose one or more skills from the [Skill catalog](#skill-catalog) and read each skill's `SKILL.md` frontmatter and scope boundaries before enabling it.
+1. Copy or link the entire `<skill-name>/` directory—including `references/`, `scripts/`, `assets/`, `agents/`, `schemas/`, and `LICENSE` when present—into the skills discovery path configured by your receiving agent.
+1. For script-backed or tool-dependent skills, confirm that your host environment satisfies the requirements listed in [Runtime requirements](#runtime-requirements) and follow the package-specific invocation instructions inside `SKILL.md`.
+
+> **Note:** Installation paths, discovery precedence, and activation mechanics depend on the receiving agent. This repository provides no automated installer and makes no universal cross-agent compatibility claim.
+
+## Runtime requirements
+
+`31` of `40` skills declare no bundled scripts or host tool prerequisites beyond an Agent Skills-compatible reader. The remaining `9` skills below bundle local scripts under `scripts/` (`7` skills) or declare host tool prerequisites in `SKILL.md` (`2` skills).
+
+| Skill | Bundled scripts | Declared runtime or host requirements |
+| --- | --- | --- |
+| [networking](networking/SKILL.md) | `scripts/` | Python 3.10+ and Bash 4+ with no external dependencies (optional script execution). |
+| [ops-man](ops-man/SKILL.md) | `scripts/` | Debian with Bash, GNU coreutils, `man-db`, `col`, and `awk`; no package installation is performed. |
+| [ops-markdown-test](ops-markdown-test/SKILL.md) | `scripts/` | Linux and Python 3.10+ with standard library only (optional automated checks). |
+| [ops-shaguard](ops-shaguard/SKILL.md) | `scripts/` | Linux, Bash 4+, `sha256sum` or BusyBox; manifests also require `find`, `sort`, `mktemp`, `dirname`, `basename`, `ln`/`mv` with `-T`, and hard-link support when creating without `-f`. |
+| [ops-shortest-path](ops-shortest-path/SKILL.md) | `scripts/` | Local Node.js runtime with ESM and `node:` built-in module support for the bundled solver and unit tests. |
+| [prompt-export](prompt-export/SKILL.md) | None | Access to original messages from the active conversation plus local file creation and read-back tools. |
+| [prompt-zip](prompt-zip/SKILL.md) | None | Local file read/write and ZIP creation/read-back tools; downloadable delivery also requires an active attachment or link channel. |
+| [systems-engineering](systems-engineering/SKILL.md) | `scripts/` | Python 3.10+ (standard library for artifact validation; `PyYAML` 6.x required for package YAML validation). |
+| [workflow-ask](workflow-ask/SKILL.md) | `scripts/` | Bundled helpers are optional: Bash for `load-skill.sh`, Python 3 standard library for `validate-question-set.py`, and `jsonschema` only for `test_validate_question_set.py`. |
+
+No repository-wide build script, package manifest, or CI workflow exists at the repository root. Verification of script-backed packages runs per skill using the utilities documented inside each package's `SKILL.md` and `scripts/` directory.
+
+## Documentation, support, and legal
+
+- **Authoritative documentation:** Each package's `SKILL.md` is the controlling specification for its triggers, scope, compatibility, and version. Supplemental package docs exist at [ops-oop/README.md](ops-oop/README.md) and [ops-shaguard/scripts/README.md](ops-shaguard/scripts/README.md). Package layout follows the [Agent Skills specification](https://agentskills.io/specification).
+- **Maintainer and contacts:** Maintained by `SYSETUP.COM` (`Carlos HRG`). Repository home: [SYSETUP skills on GitHub](https://github.com/sysetup/skills). Organization website: [SYSETUP.COM](https://sysetup.com/).
+- **Support and repository gaps:** Bug reports and usage questions belong on [SYSETUP skills on GitHub](https://github.com/sysetup/skills). This repository does not currently include `CONTRIBUTING.md`, `CHANGELOG.md`, or automated CI workflows; Git commit history on `main` serves as the change history.
+- **Security reporting:** No `SECURITY.md` or dedicated private vulnerability-reporting channel is currently declared in this repository. Do not post sensitive vulnerability details or credentials in public issues; establishing a private disclosure channel remains an open action owned by the repository maintainer (`SYSETUP.COM` / `Carlos HRG`).
+- **Material limits:** Adopting a skill does not grant filesystem, network, privilege, or deployment authorization beyond what the receiving host permits. Three packages (`ops-rules-checker`, `prompt-splitter`, and `prompt-succinct`) declare `license: MIT` in `SKILL.md` without a duplicate per-directory `LICENSE` copy and are governed by the repository-root license.
+- **License:** Distributed under the MIT License. See the controlling [LICENSE](LICENSE) file (`Copyright (c) 2026 SYSETUP.COM CarlosHRG`) for complete terms; this summary does not modify or supersede it.
