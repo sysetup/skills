@@ -3,7 +3,7 @@
 ## Purpose
 
 This file defines the Markdown-only authority model for the
-`networking` skill.
+`ops-networking` skill.
 
 - The local source of truth is the Markdown corpus in `references/`.
 - No PDF is required at runtime.

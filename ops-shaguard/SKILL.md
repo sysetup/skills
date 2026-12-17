@@ -1,6 +1,6 @@
 ---
 name: ops-shaguard
-description: >
+description: >-
   Generate and verify local SHA-256 content-integrity evidence using the
   shaguard Bash script bundled with this skill. Use whenever the user asks
   for file or stdin checksums, digest comparison, recursive checksum
@@ -10,7 +10,7 @@ description: >
 compatibility: Linux, Bash 4+, sha256sum or BusyBox; manifests also require find, sort, mktemp, dirname, basename, and ln/mv with -T support; creation without -f requires filesystem hard links.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -32,6 +32,12 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 | Subcommand syntax and assurance limits | [references/command-semantics.md](references/command-semantics.md) | Apply the selected resource's procedure or contract. |
 | Packaging and dependencies | [scripts/README.md](scripts/README.md) | Apply the selected resource's procedure or contract. |
 | Implementation boundaries | [references/architecture.md](references/architecture.md) | Apply the selected resource's procedure or contract. |
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Bundled references and scripts under `SKILL_ROOT`, plus authorized local files, directories, and checksum manifests within the requested scope.
+- **Permitted writes**: Only explicitly authorized manifest output paths (`manifest -o`); use `-f` only for an authorized overwrite and keep temporary or generated files outside the installed skill package.
+- **Permitted tools and external effects**: Invoke bundled `scripts/bin/shaguard` via `bash` as a subprocess with standard POSIX hashing and file utilities; zero implicit package installation, network access, alias creation, or privilege elevation (`root`/`sudo` delegated to the user).
 
 ## Execution Workflow
 

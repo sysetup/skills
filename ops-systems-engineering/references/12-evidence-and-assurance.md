@@ -90,7 +90,7 @@ low product of ordinal ratings. Never certify safety or standards conformance fr
 
 ## Machine-checkable Markdown contracts
 
-Run `scripts/validate-artifacts.py --path PATH` when execution is available. It checks pipe-table
+Run `python3 -E -s -B "$SKILL_ROOT/scripts/validate-artifacts.py" --path PATH` when execution is available. It checks pipe-table
 arity outside fenced code, Pugh and weighted-score arithmetic, and populated FMEA products.
 By default it accepts template placeholders only in files ending `-template.md` and counts
 those as scaffolds, not completed evidence. Use `--strict` on completed deliverables, including

@@ -1,0 +1,6 @@
+interface:
+  display_name: "ops-systems-engineering"
+  short_description: "Portable systems engineering templates and artifact checks"
+
+policy:
+  allow_implicit_invocation: true

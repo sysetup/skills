@@ -198,7 +198,7 @@ QMP events the management layer subscribes to:
 **qmp-shell** (in QEMU source tree):
 
 ```bash
-python3 scripts/qmp/qmp-shell /tmp/qmp.sock
+python3 -E -s -B scripts/qmp/qmp-shell /tmp/qmp.sock
 ```
 
 **qmp-proxy** and **qemu-vm** for programmatic Python use via `qemu.qmp` package:

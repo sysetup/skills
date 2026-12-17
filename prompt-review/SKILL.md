@@ -3,7 +3,7 @@ name: prompt-review
 description: Assess or improve existing prompts and instruction files while preserving their purpose, authority, permissions, and output contracts. Require an existing source; exclude new instructions without a source, conversation continuation, settled-decision compilation, and executing the source task. Use when the user requests audits, linting, contradiction checks, native-format or portability assessment, or asks to enhance, optimize, refine, fix, harden, polish, refactor, or rewrite a prompt. Assessment without rewriting leaves the source unchanged; return a usable revision only when requested, including for agent and application-managed prompts.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -23,6 +23,12 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 | --- | --- | --- |
 | assessment | [references/assessment.md](references/assessment.md) | Apply the selected resource's procedure or contract. |
 | revision | [references/revision.md](references/revision.md) | Apply the selected resource's procedure or contract. |
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Supplied prompt and instruction sources, explicitly authorized contextual references, and bundled `references/` files resolved from this skill package directory.
+- **Permitted writes**: Strictly read-only during assessment-only review (leave all source text and files unchanged). Emit or write revisions strictly when explicitly requested and authorized, keeping any file edits within authorized destinations outside installed skill packages.
+- **Permitted tools and external effects**: Available local file tools strictly for authorized reads and explicitly authorized file revisions. Confers zero implicit grants to execute the reviewed prompt's underlying task, alter review mode, install tools, contact external services, or escalate privileges.
 
 ## Execution Workflow
 

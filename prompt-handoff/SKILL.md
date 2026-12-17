@@ -3,7 +3,7 @@ name: prompt-handoff
 description: Compact the current conversation into a continuation handoff for a fresh session or agent. Use when the user explicitly requests conversation continuation, preserving decisions, actual progress, references, unresolved questions, and next actions while redacting secrets.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -24,6 +24,12 @@ Apply available, applicable host/project requirements within their scope. Compil
 - **Activate when**: The user explicitly requests continuation of the current work in a fresh session or agent.
 - **Do not activate when**: The request is only a dialogue transcript, new task instructions, compilation of a settled decision, or worker assignments.
 - **Activation mode**: Activate only on an explicit user request for conversation continuation; client catalogs may keep implicit discovery enabled (`agents/openai.yaml` declares no manual-only policy override). Writing the handoff never dispatches an agent.
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Active conversation history and explicitly authorized referenced artifacts needed to verify settled decisions, revisions, and current state. Do not read unrelated chats, credentials, or unauthorized paths.
+- **Permitted writes**: Conversation-only output by default; write a handoff file strictly to an explicitly authorized destination outside installed skill packages when requested by the user or required by an active session delivery convention. Perform zero code, repository, system, or secret mutations.
+- **Permitted tools and external effects**: Local file tools strictly for authorized reference reads and requested handoff file creation. Confers zero implicit grants to dispatch agents, run implementation commands, retry external effects, modify secrets, or escalate privileges.
 
 ## Execution Workflow
 

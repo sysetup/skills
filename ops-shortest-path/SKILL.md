@@ -4,7 +4,7 @@ description: "Model and solve shortest-path problems with non-negative edge weig
 compatibility: "Running the bundled solver requires a local Node.js runtime with ESM and support for node: built-in module imports."
 license: MIT
 metadata:
-  version: "2.1"
+  version: "2.2"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -33,6 +33,7 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 | Invoking CLI flags, input schemas, output formats, or exit codes | [references/solver-cli.md](references/solver-cli.md) | Reference exact commands, JSON/CSV/DOT input formats, budgets, reliability mode, and exit codes. |
 | Writing, auditing, or debugging Dijkstra in project source code | [references/code-implementation.md](references/code-implementation.md) | Apply language-neutral relaxation invariants, complexity bounds, numeric safety, and code-review tests. |
 | Computing deterministic routes on concrete graph data | [scripts/solve.node.mjs](scripts/solve.node.mjs) | Execute validated Dijkstra, Yen K-paths, budget expansion, reliability composition, and Mermaid/JSON rendering. |
+| Verifying bundled solver behavior and CLI contracts after changes | [scripts/test_solve.node.mjs](scripts/test_solve.node.mjs) | Run the offline Node.js test suite (`node --test`) against `scripts/solve.node.mjs` to verify parsing, algorithms, bounds, and exit codes. |
 
 ## Permissions and Authority Boundaries
 

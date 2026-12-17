@@ -3,7 +3,7 @@ name: prompt-author
 description: Create, adapt, convert, migrate, or consolidate prompts as bounded task requests, reusable actions, agent definitions, or persistent repository and path rules. Exclude assessment-only review, conversation continuation, settled-decision compilation, transcript export, and worker coordination unless separately requested. Use when the user needs paste-ready task requests, repeated procedures with activation and arguments, durable responsibilities and tools, or AGENTS.md-like guidance with discovery and precedence. Select the branch from intended use; preserve native format, authority, and source contracts.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -25,6 +25,12 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 | Reusable actions | [references/actions.md](references/actions.md) | Apply the selected resource's procedure or contract. |
 | Agent definitions | [references/agents.md](references/agents.md) | Apply the selected resource's procedure or contract. |
 | Persistent rules | [references/persistent.md](references/persistent.md) | Apply the selected resource's procedure or contract. |
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Bundled `references/` files resolved from this skill package directory and explicitly authorized source prompts, rules, or target-format references supplied for the request.
+- **Permitted writes**: Conversation-only output by default; write or edit prompt/rule files strictly at explicitly authorized destinations outside installed skill packages when file output is requested.
+- **Permitted tools and external effects**: Available local file tools strictly for authorized reads and requested file output. Confers zero implicit grants to execute generated procedures, launch agents, install rules, install dependencies, contact external services, or escalate privileges.
 
 ## Execution Workflow
 

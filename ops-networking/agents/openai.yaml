@@ -1,5 +1,5 @@
 interface:
-  display_name: "networking"
+  display_name: "ops-networking"
   short_description: "Network engineering analysis and design skill"
 
 policy:

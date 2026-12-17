@@ -3,7 +3,7 @@ name: ops-algorithmic
 description: "Design, review, debug, and optimize algorithms and data structures against correctness and resource contracts. Use for algorithm selection, invariants, asymptotic complexity, workload scaling, or measured computational bottlenecks. Do not use for routine edits, documentation, formatting, or implementation without an algorithmic concern."
 license: MIT
 metadata:
-  version: "1.3"
+  version: "1.4"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -26,6 +26,12 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 | Correctness or performance verification | [references/verification-performance.md](references/verification-performance.md) | Apply the selected resource's procedure or contract. |
 | Scientific support | [references/scientific-evidence.md](references/scientific-evidence.md) | Apply the selected resource's procedure or contract. |
 | Canonical examples and boundary cases | [references/pseudocode-examples.md](references/pseudocode-examples.md) | Apply language-neutral algorithms, checked contracts, invariants, and expected outcomes. |
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Bundled references under `SKILL_ROOT`, plus authorized workspace source files, tests, and benchmark inputs or profiles.
+- **Permitted writes**: Strictly explicitly authorized workspace files when implementing or refactoring; remain read-only during algorithm design, review, or complexity analysis, and never write inside the installed skill package.
+- **Permitted tools and external effects**: Optional authorized local execution of compilers, linters, static or dynamic analyzers, sanitizers, profilers, unit tests, and benchmarks; zero implicit package installation, network access, or privilege elevation (`root`/`sudo` delegated to the user).
 
 ## Execution Workflow
 

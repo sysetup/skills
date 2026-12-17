@@ -3,7 +3,7 @@ name: prompt-stages
 description: Produce bounded worker assignments or complete execution packs for defined jobs across fresh sessions. Exclude ordinary task planning, a conversation-state handoff, and direct job execution unless coordination instructions are separately requested. Use when the user requests delegation instructions, parallel work boundaries, phased execution packs, dependencies, integration, checkpoints, recovery, reassignment, or return evidence. Select one assignment or a whole-job pack from the requested scope. Generate the instructions rather than dispatch workers or execute the underlying job.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -23,11 +23,19 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 
 | Condition / Intended Branch | Resource to Load | Purpose |
 | --- | --- | --- |
-| decomposition | [references/decomposition.md](references/decomposition.md) | Apply the selected resource's procedure or contract. |
-| execution contracts | [references/contracts.md](references/contracts.md) | Apply the selected resource's procedure or contract. |
-| continuity | [references/continuity.md](references/continuity.md) | Apply the selected resource's procedure or contract. |
-| compact scaffold | [assets/execution-pack.md](assets/execution-pack.md) | Apply the selected resource's procedure or contract. |
-| the worked pack | [references/worked-pack.md](references/worked-pack.md) | Apply the selected resource's procedure or contract. |
+| Bounded worker assignment | [references/assignment.md](references/assignment.md) | Define scope, ownership, authority, and return evidence for one worker outcome or a bounded set of assignments. |
+| Whole-job execution pack | [references/pack.md](references/pack.md) | Design stage dependencies, integration seams, scheduling, continuity, and final verification for a complete job. |
+| Task decomposition | [references/decomposition.md](references/decomposition.md) | Apply decomposition criteria for task boundaries, context sizing, and execution strategy. |
+| Execution contracts | [references/contracts.md](references/contracts.md) | Apply task fields, integration controls, and whole-job closure contracts. |
+| Continuity and recovery | [references/continuity.md](references/continuity.md) | Apply status, scheduling, checkpoints, stale-input handling, retries, and external-effect recovery rules. |
+| Compact scaffold | [assets/execution-pack.md](assets/execution-pack.md) | Use the single-file compact-first execution pack scaffold for small jobs. |
+| Worked compact pack | [references/worked-pack.md](references/worked-pack.md) | Consult a concrete worked example of serial planning, revision mapping, and recovery. |
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Bundled `references/` and `assets/` files resolved from this skill package directory and supplied job definitions, existing assignments, or execution packs within authorized scope.
+- **Permitted writes**: Strictly read-only by default (return coordination instructions inline); write an assignment or execution pack file strictly when explicitly requested and authorized, to an authorized destination outside installed skill packages.
+- **Permitted tools and external effects**: Local file tools strictly for authorized reads and explicitly requested pack output. Confers zero implicit grants to dispatch workers, spawn agents, execute the underlying coordinated job, modify target repositories, or escalate privileges.
 
 ## Execution Workflow
 

@@ -3,7 +3,7 @@ name: dev-migration
 description: Assess, plan, or execute an incremental port of working software to another programming language while preserving observable behavior. Use when porting a codebase or module across languages with parity checks, rulebooks, or coexistence boundaries. Excludes database migrations, dependency or framework upgrades, same-language refactors, and standalone host language selection.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -16,7 +16,7 @@ Assess, plan, or execute an incremental cross-language port of working software 
 ## Trigger and Scope Boundaries
 
 - **Activate when**: The user asks to evaluate feasibility, design a migration plan, build a parity harness, or port a working codebase or module from one programming language to another while preserving observable behavior.
-- **Do not activate when**: The task is a same-language refactor or feature change (`ops-refactor`), standalone target-language selection for host automation (`ops-language-select`), a database or data migration, a dependency or same-language framework upgrade, a prompt-format migration (`prompt-author`), or worker-assignment authoring without migration execution (`prompt-stages`). If the target language is undecided for host automation, resolve that choice first before porting.
+- **Do not activate when**: The task is a same-language refactor or feature change (`ops-refactor`), standalone target-language selection for host automation, a database or data migration, a dependency or same-language framework upgrade, a prompt-format migration (`prompt-author`), or worker-assignment authoring without migration execution (`prompt-stages`). If the target language is undecided for host automation, resolve that choice first before porting.
 - **Activation mode**: Standard description-driven activation or explicit invocation across portable Agent Skills harnesses; requires no client-specific metadata file or runtime allowlist.
 
 ## Inputs and Argument Contract

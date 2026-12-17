@@ -1,6 +1,6 @@
 ---
 name: vm-qemu
-description: >
+description: >-
   Explain and configure QEMU virtual machines, disk images, storage services,
   devices, networking, displays, QMP and guest agents. Use for QEMU commands,
   QEMU-specific configuration, or troubleshooting confirmed to involve QEMU.
@@ -8,7 +8,7 @@ description: >
   or confidential computing without QEMU context.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -42,6 +42,12 @@ Resolve bundled resources from the verified directory containing this `SKILL.md`
 | Control QEMU via QMP | [references/qmp.md](references/qmp.md) | Consult the selected QEMU component reference. |
 | Install and use the guest agent | [references/guest-agent.md](references/guest-agent.md) | Consult the selected QEMU component reference. |
 | Man pages and optional shell completions | [references/man-docs.md](references/man-docs.md) | Consult the selected QEMU component reference. |
+
+## Permissions and Authority Boundaries
+
+- **Permitted reads**: Bundled `references/` under `SKILL_ROOT`, installed QEMU help and man pages, and authorized VM configurations, disk-image metadata, or logs.
+- **Permitted writes**: Strictly authorized VM configurations, disk images, or runtime state changes; remain read-only during explanation or troubleshooting analysis, never write inside the installed skill package, and delegate privileged virtualization, block-device, or host networking operations (`root`/`sudo`) to the user.
+- **Permitted tools and external effects**: Local QEMU CLI inspection and command execution strictly under explicit authorization; zero implicit package installation, daemon startup, network exposure, or privilege elevation.
 
 ## Execution Workflow
 

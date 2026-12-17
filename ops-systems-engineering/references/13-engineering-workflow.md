@@ -176,7 +176,7 @@ and date. A successful test is neither stakeholder acceptance nor approval of a 
 - State any compliance claim only at the inspected edition/clause and assessed scope. A reference
   list, template, Mermaid view, or passing package check is not certification.
 - Read the procedure in reference 12. When code execution is available, run
-  `python3 "$SKILL_ROOT/scripts/validate-artifacts.py" --path <artifact-file-or-directory>`
+  `python3 -E -s -B "$SKILL_ROOT/scripts/validate-artifacts.py" --path <artifact-file-or-directory>`
   on compatible Markdown deliverables. Fix detected errors and review unautomated semantics.
   If execution is unavailable, perform and label a manual check; do not claim the script ran.
 

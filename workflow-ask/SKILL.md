@@ -1,14 +1,19 @@
 ---
 name: workflow-ask
-description: >
+description: >-
   Gather remaining material questions through the session's available
   user-input tools before answer-dependent work. Triggers: "ask me questions",
   "no back-and-forth",
   "gather requirements first". Text fallback only if native UI is missing
   or disabled. Do not use for ordinary ambiguity or "proceed without questions".
+compatibility: >-
+  Core skill requires no local tools. Optional bundled helpers require
+  POSIX Python 3.10+ standard library (scripts/validate-question-set.py),
+  Bash 4.3+ and PyYAML 6.x (scripts/load-skill.sh), and jsonschema
+  (scripts/test_validate_question_set.py).
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.2.3"
   author: "Carlos HRG"
   author-role: "Software Developer"
   organization: "SYSETUP.COM"
@@ -92,13 +97,13 @@ Build the inventory internally; the bundled JSON format is optional.
 Prefer closed choices. Mark the first label with `(Recommended)`.
 
 ```bash
-python3 -B "${SCRIPTS_DIR}/validate-question-set.py" validate FILE
-python3 -B "${SCRIPTS_DIR}/validate-question-set.py" render-fallback FILE
+python3 -I -B "${SCRIPTS_DIR}/validate-question-set.py" validate FILE
+python3 -I -B "${SCRIPTS_DIR}/validate-question-set.py" render-fallback FILE
 ```
 
 Empty inventory: `NO_QUESTIONS: proceed` (exit 0). Invalid JSON, unknown `kind`, missing fields, secrets, missing file, or permission denied: exit 1 with `FAIL:`. Zero arguments: usage, exit 2. `--help`: exit 0.
 
-Optional helpers: Python 3.10+ on POSIX; the package checker additionally uses Bash 4.3+ and PyYAML 6.x. Recheck compatibility after tool upgrades; never auto-install. The validator checks logical JSON only; the agent constructs and checks native payloads from live tool contracts. Read only authorized files; optional `--root DIR` checks resolved containment within stable directories. Runtime controls enforce access permissions.
+Optional helpers on POSIX: `scripts/validate-question-set.py` uses Python 3.10+ standard library; `scripts/load-skill.sh` additionally requires Bash 4.3+ and PyYAML 6.x; `scripts/test_validate_question_set.py` additionally requires `jsonschema`. Recheck compatibility after tool upgrades; never auto-install. The validator checks logical JSON only; the agent constructs and checks native payloads from live tool contracts. Read only authorized files; optional `--root DIR` checks resolved containment within stable directories. Runtime controls enforce access permissions.
 
 Example: `assets/question-set.example.json`. Schema: `schemas/question-set.schema.json` (documented in `schemas/question-set.schema.json.options.md`). Maintenance tests: `python3 -I -B "${SCRIPTS_DIR}/test_validate_question_set.py"`.
 
